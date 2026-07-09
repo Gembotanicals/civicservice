@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Records Request — {{ site.name }}{% endblock %}
+{% block description %}Generate a public records request under {{ law.name }} for {{ place.city }}, {{ place.state }}.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Build a public records request</h1>
+  <p class="lede">Under <strong>{{ law.name }}</strong> ({{ law.statute }}), anyone can ask {{ place.city }} for public records. Fill this out and we'll generate a correct, ready-to-send letter.</p>
+  <p class="section-note">Response window: {% if law.deadline_days %}about <strong>{{ law.deadline_days }} business days</strong>. {% endif %}{{ law.deadline_note }}</p>
+</section>
+
+<section class="wrap foia-grid">
+  <form id="foia-form" class="foia-form" onsubmit="return false;">
+    <label>Your name<input type="text" id="f-name" placeholder="Jane Q. Public"></label>
+    <label>Your email<input type="email" id="f-email" placeholder="you@example.com"></label>
+    <label>Agency / office you're asking
+      <input type="text" id="f-agency" placeholder="City Clerk, City of {{ place.city }}" value="City Clerk, City of {{ place.city }}">
+    </label>
+
+    <fieldset>
+      <legend>What records do you want?</legend>
+      <div id="f-categories"></div>
+      <label>Add your own specifics
+        <textarea id="f-custom" rows="3" placeholder="e.g. All check registers for the water utility fund, Jan 1 2025 – present."></textarea>
+      </label>
+    </fieldset>
+
+    <label class="chk"><input type="checkbox" id="f-electronic" checked> Request electronic copies in native format (cheaper &amp; searchable)</label>
+    <label class="chk"><input type="checkbox" id="f-estimate" checked> Ask for an itemized fee estimate before any charge over $25</label>
+    <label class="chk"><input type="checkbox" id="f-waiver"> Request a public-interest fee waiver</label>
+
+    <button class="btn" onclick="generateLetter()">Generate letter</button>
+  </form>
+
+  <div class="foia-output">
+    <div class="output-toolbar">
+      <button class="btn btn-sm" onclick="copyLetter()">Copy</button>
+      <button class="btn btn-sm btn-ghost" onclick="downloadLetter()">Download .txt</button>
+    </div>
+    <pre id="foia-letter" class="letter">Fill out the form and click "Generate letter."</pre>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="callout callout-info">
+    <strong>Tips for requests that actually get answered.</strong>
+    <ul>
+      <li>Name specific records, offices, and date ranges — vague requests get denied as "overly broad."</li>
+      <li>Ask for native electronic formats (CSV, searchable PDF, native email) to cut cost and delay.</li>
+      <li>Keep a copy and the date you sent it; the clock starts when the agency receives it.</li>
+      <li>We do not promise anonymity — {{ place.state }} law may require your name. Don't rely on a promise the statute doesn't make.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+(function(){
+  var cfg = window.SITE_CONFIG || {};
+  var cats = (cfg.foia_targets && cfg.foia_targets.categories) || [];
+  var box = document.getElementById('f-categories');
+  cats.forEach(function(c){
+    c.examples.forEach(function(ex, i){
+      var id = 'cat-'+c.id+'-'+i;
+      var wrap = document.createElement('label');
+      wrap.className = 'chk';
+      wrap.innerHTML = '<input type="checkbox" value="'+ex.replace(/"/g,'&quot;')+'" id="'+id+'"> '+ex;
+      box.appendChild(wrap);
+    });
+  });
+})();
+
+function buildLetter(){
+  var cfg = window.SITE_CONFIG || {};
+  var law = cfg.law || {};
+  var place = cfg.place || {};
+  var name = val('f-name') || '[Your name]';
+  var email = val('f-email') || '[Your email]';
+  var agency = val('f-agency') || 'City Clerk';
+  var items = [];
+  document.querySelectorAll('#f-categories input:checked').forEach(function(cb){ items.push(cb.value); });
+  var custom = val('f-custom');
+  if(custom) custom.split('\n').forEach(function(l){ if(l.trim()) items.push(l.trim()); });
+  if(!items.length) items.push('[Describe the records you want here.]');
+
+  var today = new Date().toISOString().slice(0,10);
+  var L = [];
+  L.push(today);
+  L.push('');
+  L.push('To: '+agency);
+  L.push('Re: Public Records Request under '+ (law.name||'the state public records law') +' ('+(law.statute||'')+')');
+  L.push('');
+  L.push('Dear Records Custodian,');
+  L.push('');
+  L.push('Under '+(law.name||'the applicable state public records law')+' ('+(law.statute||'')+'), I request copies of the following public records:');
+  L.push('');
+  items.forEach(function(it,i){ L.push('  '+(i+1)+'. '+it); });
+  L.push('');
+  if(document.getElementById('f-electronic').checked)
+    L.push('Please provide these records in their native electronic format (for example searchable PDF, CSV, or native email) where they exist electronically.');
+  if(document.getElementById('f-estimate').checked)
+    L.push('If fulfilling this request will involve fees over $25, please provide an itemized cost estimate before proceeding.');
+  if(document.getElementById('f-waiver').checked)
+    L.push('This request is made in the public interest and not for any commercial purpose. I request a waiver or reduction of fees to the extent your law allows.');
+  L.push('');
+  if(law.deadline_days)
+    L.push('I understand your office generally must respond within about '+law.deadline_days+' business days. '+(law.deadline_note||''));
+  else if(law.deadline_note)
+    L.push(law.deadline_note);
+  L.push('');
+  L.push('If any portion of this request is denied, please cite the specific statutory exemption for each withheld record and release all reasonably segregable non-exempt portions.');
+  L.push('');
+  L.push('Thank you for your assistance.');
+  L.push('');
+  L.push(name);
+  L.push(email);
+  return L.join('\n');
+}
+
+function generateLetter(){ document.getElementById('foia-letter').textContent = buildLetter(); }
+function val(id){ return (document.getElementById(id).value||'').trim(); }
+function copyLetter(){ navigator.clipboard.writeText(document.getElementById('foia-letter').textContent); }
+function downloadLetter(){
+  var blob=new Blob([document.getElementById('foia-letter').textContent],{type:'text/plain'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='records-request.txt'; a.click();
+}
+</script>
+{% endblock %}

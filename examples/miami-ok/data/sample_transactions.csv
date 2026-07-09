@@ -1,0 +1,9 @@
+date,payee,description,amount,category,source_url
+2026-06-02,Acme Engineering LLC,Water plant design services - amendment,49500,Contracts,https://www.miamiok.gov/DocumentCenter
+2026-06-02,City Manager,Budget transfer between funds,120000,Transfers,https://www.miamiok.gov/DocumentCenter
+2026-05-20,Downtown Diner,Council meeting meals,318.44,Operations,https://www.miamiok.gov/DocumentCenter
+2026-05-15,Global Consulting Group,Consulting - strategic plan (no-bid),24800,Contracts,https://www.miamiok.gov/DocumentCenter
+2026-05-10,Oklahoma Asphalt Co,Street resurfacing,85000,Public Works,https://www.miamiok.gov/DocumentCenter
+2026-05-04,Law Offices of Smith,Legal settlement,50000,Legal,https://www.miamiok.gov/DocumentCenter
+2026-04-28,Office Depot,Office supplies,742.19,Operations,https://www.miamiok.gov/DocumentCenter
+2026-04-20,Riverfront Development,Emergency repair reimbursement,15000,Public Works,https://www.miamiok.gov/DocumentCenter

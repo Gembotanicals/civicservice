@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Officials — {{ site.name }}{% endblock %}
+{% block description %}Elected and appointed officials in {{ place.city }}, {{ place.state }}, tracked with public-record data.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Officials &amp; accountability</h1>
+  <p class="lede">Who holds office in {{ place.city }}, and what the public record shows about their work in office.</p>
+  <div class="callout callout-info">
+    <strong>How we cover officials.</strong>
+    <p>Everything on this page is tied to a public record — a recorded vote, a filed document, meeting attendance, or an official biography. We do not publish rumors, unverified allegations, or private-life claims. Criticism of public officials is legitimate and protected, but it has to rest on facts. If you believe anything here is inaccurate, <a href="mailto:{{ site.contact_email }}">contact us</a> and we will correct it.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  {% for o in officials %}
+  <article class="official-card">
+    <div class="official-head">
+      <div>
+        <h2>{{ o.name }}</h2>
+        <p class="official-office">{{ o.office }}{% if o.since %} · since {{ o.since }}{% endif %}</p>
+      </div>
+      {% if o.official_bio_url %}<a class="btn btn-sm" href="{{ o.official_bio_url }}" rel="noopener">Official bio →</a>{% endif %}
+    </div>
+
+    <div class="scorecard">
+      <div class="score"><span class="score-num">—</span><span class="score-label">Votes recorded</span></div>
+      <div class="score"><span class="score-num">—</span><span class="score-label">Meetings attended</span></div>
+      <div class="score"><span class="score-num">—</span><span class="score-label">Records requests answered</span></div>
+    </div>
+
+    {% if o.notes %}<p class="official-notes">{{ o.notes }}</p>{% endif %}
+
+    <details class="record-links">
+      <summary>Public records for this official</summary>
+      <ul>
+        {% if modules.meetings %}<li><a href="meetings.html">Meeting votes &amp; attendance →</a></li>{% endif %}
+        {% if modules.foia %}<li><a href="foia.html">File a records request about this office →</a></li>{% endif %}
+        {% if modules.court_search %}<li><a href="court-search.html">Search court records →</a></li>{% endif %}
+      </ul>
+    </details>
+  </article>
+  {% else %}
+  <p>No officials configured yet. Add them to <code>officials</code> in your city config.</p>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{ site.locale or 'en-US' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ site.name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.tagline }}{% endblock %}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:type" content="website">
+  {% if site.domain %}<link rel="canonical" href="{{ site.domain }}/{{ active_page }}">{% endif %}
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/site-config.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">◎</span>
+      <span class="brand-text">
+        <strong>{{ site.name }}</strong>
+        <small>{{ place.city }}, {{ place.state_abbr }} · public records &amp; accountability</small>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    <nav class="site-nav">
+      <a href="index.html" class="{{ 'active' if active_page=='index.html' }}">Home</a>
+      {% if modules.officials %}<a href="officials.html" class="{{ 'active' if active_page=='officials.html' }}">Officials</a>{% endif %}
+      {% if modules.meetings %}<a href="meetings.html" class="{{ 'active' if active_page=='meetings.html' }}">Meetings</a>{% endif %}
+      {% if modules.budget %}<a href="budget.html" class="{{ 'active' if active_page=='budget.html' }}">Budget</a>{% endif %}
+      {% if modules.foia %}<a href="foia.html" class="{{ 'active' if active_page=='foia.html' }}">Records Request</a>{% endif %}
+      {% if modules.court_search %}<a href="court-search.html" class="{{ 'active' if active_page=='court-search.html' }}">Court Search</a>{% endif %}
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    {% if disclaimer %}
+    <div class="disclaimer" role="note">
+      <strong>Independent project — not a government website.</strong>
+      <p>{{ disclaimer }}</p>
+      {% if site.contact_email %}<p>Corrections &amp; questions: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
+    </div>
+    {% endif %}
+    <div class="footer-meta">
+      <span>&copy; {{ year }} {{ site.org_name }}{% if site.org_url %} · <a href="{{ site.org_url }}">{{ site.org_url }}</a>{% endif %}</span>
+      <span>Built {{ build_time }} · <a href="https://github.com/">source</a> · Powered by Civic Transparency Kit</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Court Search — {{ site.name }}{% endblock %}
+{% block description %}Search public court records related to {{ place.city }}, {{ place.state }}.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Court records search</h1>
+  <p class="lede">Search public court cases from federal appellate databases (via CourtListener) and link out to state trial-court systems.</p>
+  <div class="callout callout-info">
+    <strong>Public records, real people.</strong>
+    <p>Court records are public, but a filing is not a finding of guilt, and names can collide. Verify identity and outcome before drawing conclusions, and never use these results to harass anyone.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <form class="court-form" onsubmit="searchCourt(event)">
+    <label>Last name <input type="text" id="c-last" required></label>
+    <label>First name <input type="text" id="c-first"></label>
+    <button class="btn" type="submit">Search CourtListener</button>
+  </form>
+  <div id="court-results" class="court-results"></div>
+  <p class="section-note" id="court-links"></p>
+</section>
+
+<script>
+async function searchCourt(e){
+  e.preventDefault();
+  var last=document.getElementById('c-last').value.trim();
+  var first=document.getElementById('c-first').value.trim();
+  var out=document.getElementById('court-results');
+  out.innerHTML='Searching…';
+  var q=encodeURIComponent((first+' '+last).trim());
+  try{
+    var r=await fetch('https://www.courtlistener.com/api/rest/v4/search/?q='+q+'&type=o&order_by=score+desc');
+    var data=await r.json();
+    var rows=(data.results||[]).slice(0,25).map(function(x){
+      var url='https://www.courtlistener.com'+(x.absolute_url||'');
+      return '<tr><td><a href="'+url+'" rel="noopener">'+(x.caseName||'(case)')+'</a></td><td>'+(x.court||'')+'</td><td>'+(x.dateFiled||'')+'</td></tr>';
+    }).join('');
+    out.innerHTML = rows ? '<table class="data-table"><thead><tr><th>Case</th><th>Court</th><th>Filed</th></tr></thead><tbody>'+rows+'</tbody></table>' : 'No appellate results found.';
+  }catch(err){
+    out.innerHTML='CourtListener could not be reached from the browser. Use the direct links below.';
+  }
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var cfg=window.SITE_CONFIG||{}; var cr=cfg.court_records||{};
+  var links=[];
+  if(cr.oscn_search_url) links.push('<a href="'+cr.oscn_search_url+'" rel="noopener">State trial-court search →</a>');
+  links.push('<a href="https://www.courtlistener.com/" rel="noopener">CourtListener →</a>');
+  links.push('<a href="https://pacer.uscourts.gov/" rel="noopener">Federal PACER →</a>');
+  document.getElementById('court-links').innerHTML='Direct sources: '+links.join(' · ');
+});
+</script>
+{% endblock %}

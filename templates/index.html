@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero wrap">
+  <h1>{{ site.name }}</h1>
+  <p class="lede">{{ site.tagline }}</p>
+  <p class="hero-note">Everything here links to a primary source: official meeting video, filed documents, published budgets, and court records. If a source link ever breaks or looks wrong, <a href="mailto:{{ site.contact_email }}">tell us</a>.</p>
+  <div class="hero-actions">
+    {% if modules.foia %}<a class="btn" href="foia.html">Request a public record</a>{% endif %}
+    {% if modules.meetings %}<a class="btn btn-ghost" href="meetings.html">Browse meetings</a>{% endif %}
+    {% if modules.budget %}<a class="btn btn-ghost" href="budget.html">Follow the money</a>{% endif %}
+  </div>
+</section>
+
+<section class="wrap grid-cards">
+  {% if modules.meetings %}
+  <article class="card">
+    <h2>🎥 Meetings &amp; transcripts</h2>
+    <p>Council and board meetings with agendas, minutes, and searchable transcripts pulled from the city's official video system.</p>
+    <a href="meetings.html">Open the meeting archive →</a>
+  </article>
+  {% endif %}
+  {% if modules.budget %}
+  <article class="card">
+    <h2>💰 Follow the money</h2>
+    <p>The adopted budget, check registers, and large transactions — with automatic flags for big transfers, no-bid items, and unusual line items. Every figure links to the source document.</p>
+    <a href="budget.html">Open the budget tracker →</a>
+  </article>
+  {% endif %}
+  {% if modules.foia %}
+  <article class="card">
+    <h2>📋 Public records requests</h2>
+    <p>Generate a correct open-records request under <strong>{{ law.name }}</strong> ({{ law.statute }}). Pick what you want, and we produce a ready-to-send letter.</p>
+    <a href="foia.html">Build a records request →</a>
+  </article>
+  {% endif %}
+  {% if modules.court_search %}
+  <article class="card">
+    <h2>⚖️ Court records</h2>
+    <p>Search public court cases from federal and state databases without leaving the page.</p>
+    <a href="court-search.html">Search court records →</a>
+  </article>
+  {% endif %}
+  {% if modules.officials %}
+  <article class="card">
+    <h2>🏛️ Officials &amp; accountability</h2>
+    <p>Who holds office, how they've voted on the record, meeting attendance, and links to their official bios. Facts and sources only.</p>
+    <a href="officials.html">See officials →</a>
+  </article>
+  {% endif %}
+</section>
+
+{% if agenda_packets %}
+<section class="wrap">
+  <h2>Latest agenda packets</h2>
+  <p class="section-note">Automatically transcribed from the city's official agenda system. "Money refs" counts dollar figures found in the text — a lead for review, not an accusation.</p>
+  <table class="data-table">
+    <thead><tr><th>Packet</th><th>Date</th><th>Pages</th><th>Money refs</th><th>Source</th></tr></thead>
+    <tbody>
+      {% for p in agenda_packets[:10] %}
+      <tr>
+        <td>{{ p.title }}</td>
+        <td>{{ p.date }}</td>
+        <td>{{ p.pages }}</td>
+        <td>{{ p.money_refs }}</td>
+        <td><a href="{{ p.source_url }}" rel="nofollow noopener">official</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% if modules.resources and resources.links %}
+<section class="wrap">
+  <h2>City resources</h2>
+  <div class="link-grid">
+    {% for link in resources.links %}
+    <a class="link-chip" href="{{ link.url }}" rel="noopener">{{ link.label }} →</a>
+    {% endfor %}
+  </div>
+  {% if resources.emergency %}
+  <p class="emergency">🚨 Emergencies: dial <strong>{{ resources.emergency.police_fire_medical }}</strong> · Crisis &amp; suicide lifeline: <strong>{{ resources.emergency.crisis_line }}</strong></p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if modules.news_feed %}
+<section class="wrap">
+  <h2>Media &amp; coverage</h2>
+  <p class="section-note">Links to third-party reporting and video about {{ place.city }}. We aggregate and link — we do not author this coverage, and linking is not endorsement. Opinions and allegations belong to their original authors.</p>
+  <div id="news-feed" class="news-feed">Loading coverage…</div>
+</section>
+{% endif %}
+{% endblock %}

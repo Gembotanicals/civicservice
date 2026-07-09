@@ -1,0 +1,67 @@
+{
+  "categories": [
+    {
+      "id": "budget",
+      "label": "Budget & spending",
+      "examples": [
+        "The current fiscal-year adopted budget and any amendments.",
+        "All check registers / warrant registers for the last 12 months.",
+        "All purchase orders and contracts over $25,000 executed in the last 12 months.",
+        "Records of any budget transfers approved by the city manager under delegated authority."
+      ]
+    },
+    {
+      "id": "contracts",
+      "label": "Contracts & procurement",
+      "examples": [
+        "All professional-services contracts active in the current fiscal year.",
+        "Bid tabulations and award documentation for [PROJECT NAME].",
+        "Any no-bid, sole-source, or emergency procurement justifications from the last 24 months."
+      ]
+    },
+    {
+      "id": "communications",
+      "label": "Official communications",
+      "examples": [
+        "Emails to or from [OFFICE/OFFICIAL] mentioning [TOPIC] between [DATE] and [DATE].",
+        "Text messages sent or received on city-issued devices regarding [TOPIC].",
+        "Calendar entries for [OFFICIAL] for [DATE RANGE]."
+      ]
+    },
+    {
+      "id": "meetings",
+      "label": "Meetings & minutes",
+      "examples": [
+        "Agenda packets and approved minutes for all council meetings in [DATE RANGE].",
+        "Audio or video recordings of the [DATE] meeting.",
+        "Executive-session minutes and the statutory basis cited for closing each session in [DATE RANGE]."
+      ]
+    },
+    {
+      "id": "police",
+      "label": "Police & public safety",
+      "examples": [
+        "Use-of-force policy and any revisions in the last 5 years.",
+        "Aggregate use-of-force incident counts by year for the last 5 years.",
+        "Body-worn-camera retention policy.",
+        "Complaint-and-discipline summary statistics (aggregate, non-personnel)."
+      ]
+    },
+    {
+      "id": "personnel",
+      "label": "Salaries & personnel (public portions)",
+      "examples": [
+        "Current salary schedule and the names, titles, and salaries of all employees (public-record portions).",
+        "Severance or separation agreements executed in the last 24 months.",
+        "Overtime totals by department for the last fiscal year."
+      ]
+    }
+  ],
+  "guidance": {
+    "keep_it_specific": "Requests that name records, offices, and date ranges get answered faster and are harder to deny as 'overly broad.'",
+    "cost": "Agencies may charge reasonable copying/search fees. Ask for an itemized fee estimate before large jobs, and request electronic copies to reduce cost.",
+    "format": "Ask for records in their native electronic format (e.g., searchable PDF, CSV, native email) rather than paper.",
+    "fee_waiver": "If the request serves the public interest and you are not seeking it for commercial use, you may ask for a fee waiver or reduction where your state allows it.",
+    "no_anonymity_promise": "Some states allow anonymous requests; many require a name and contact. Do not promise requesters anonymity the law does not guarantee."
+  }
+}

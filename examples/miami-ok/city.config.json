@@ -1,0 +1,87 @@
+{
+  "$schema": "../../config.schema.json",
+  "site": {
+    "name": "Miami OK Transparency",
+    "tagline": "Public records, meetings, and budgets for Miami, Oklahoma — organized for citizens.",
+    "domain": "https://example.org",
+    "org_name": "Example Civic Foundation",
+    "org_url": "https://example.org",
+    "contact_email": "records@example.org",
+    "locale": "en-US",
+    "timezone": "America/Chicago"
+  },
+  "place": {
+    "city": "Miami",
+    "state": "Oklahoma",
+    "state_abbr": "OK",
+    "county": "Ottawa County",
+    "population": 13000,
+    "lat": 36.8745,
+    "lon": -94.8772,
+    "gov_website": "https://www.miamiok.gov"
+  },
+  "disclaimer": "This is an independent community resource. It is not affiliated with, endorsed by, or partnered with any government entity, official, candidate, or news outlet. It aggregates publicly available information and links to primary sources. Content is provided for informational purposes only. If you believe anything here is inaccurate, contact us and we will review and correct it promptly.",
+  "records_law": {
+    "state_statute_key": "OK"
+  },
+  "vendors": {
+    "video": {
+      "platform": "granicus",
+      "granicus_subdomain": "miamiok",
+      "granicus_view_id": 1
+    },
+    "agendas": {
+      "platform": "civicplus",
+      "base_url": "https://www.miamiok.gov"
+    },
+    "documents": {
+      "document_center_url": "https://www.miamiok.gov/DocumentCenter"
+    }
+  },
+  "court_records": {
+    "provider": "oscn_courtlistener",
+    "default_county": "Ottawa",
+    "counties": ["Ottawa", "Oklahoma", "Tulsa"],
+    "oscn_search_url": "https://www.oscn.net/applications/oscn/index.asp?ftdb=STOKCV01&level=1"
+  },
+  "modules": {
+    "resources": true,
+    "meetings": true,
+    "agenda_packets": true,
+    "budget": true,
+    "foia": true,
+    "court_search": true,
+    "officials": true,
+    "news_feed": true
+  },
+  "officials": [
+    {
+      "name": "Example Mayor",
+      "office": "Mayor",
+      "since": "2024",
+      "official_bio_url": "https://www.miamiok.gov/Directory",
+      "notes": "Populate accountability data from public voting records, budget votes, and meeting attendance. Do not restate unverified allegations as fact."
+    }
+  ],
+  "resources": {
+    "emergency": { "police_fire_medical": "911", "crisis_line": "988" },
+    "utilities": [
+      { "name": "OG&E (Electric/Gas)", "url": "https://www.oge.com", "phone": "1-800-278-3000" },
+      { "name": "City Water / Sewer / Trash", "url": "https://www.miamiok.gov/242/Utility-Billing" },
+      { "name": "GRDA Electric", "url": "https://www.grda.com" }
+    ],
+    "links": [
+      { "label": "Staff Directory", "url": "https://www.miamiok.gov/Directory" },
+      { "label": "Meetings & Agendas", "url": "https://www.miamiok.gov/Calendar.aspx" },
+      { "label": "Document Center", "url": "https://www.miamiok.gov/DocumentCenter" },
+      { "label": "Adopted Budget", "url": "https://www.miamiok.gov/DocumentCenter" },
+      { "label": "Open Records FAQ", "url": "https://www.miamiok.gov/FAQ.aspx" },
+      { "label": "Voter Portal", "url": "https://oklahoma.gov/elections.html" }
+    ]
+  },
+  "news_feed": {
+    "youtube_rss": [],
+    "keyword_filter": ["Miami", "Ottawa County", "city council"],
+    "note": "Feed is aggregation-only. It links to third-party content and never restates claims as fact."
+  }
+}

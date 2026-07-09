@@ -1,0 +1,88 @@
+{
+  "totals": {
+    "Total transactions": "8",
+    "Total spending": "$345,360.63",
+    "Flagged for review": "6"
+  },
+  "by_category": {
+    "Transfers": 120000.0,
+    "Public Works": 100000.0,
+    "Contracts": 74300.0,
+    "Legal": 50000.0,
+    "Operations": 1060.63
+  },
+  "flagged": [
+    {
+      "date": "2026-06-02",
+      "payee": "City Manager",
+      "amount": 120000.0,
+      "amount_display": "$120,000.00",
+      "flags": [
+        "large",
+        "round-number",
+        "keyword:transfer"
+      ],
+      "source_url": "https://www.miamiok.gov/DocumentCenter"
+    },
+    {
+      "date": "2026-05-10",
+      "payee": "Oklahoma Asphalt Co",
+      "amount": 85000.0,
+      "amount_display": "$85,000.00",
+      "flags": [
+        "large",
+        "round-number"
+      ],
+      "source_url": "https://www.miamiok.gov/DocumentCenter"
+    },
+    {
+      "date": "2026-05-04",
+      "payee": "Law Offices of Smith",
+      "amount": 50000.0,
+      "amount_display": "$50,000.00",
+      "flags": [
+        "large",
+        "round-number",
+        "keyword:legal",
+        "keyword:settlement"
+      ],
+      "source_url": "https://www.miamiok.gov/DocumentCenter"
+    },
+    {
+      "date": "2026-06-02",
+      "payee": "Acme Engineering LLC",
+      "amount": 49500.0,
+      "amount_display": "$49,500.00",
+      "flags": [
+        "large",
+        "just-under-50000",
+        "keyword:amendment"
+      ],
+      "source_url": "https://www.miamiok.gov/DocumentCenter"
+    },
+    {
+      "date": "2026-05-15",
+      "payee": "Global Consulting Group",
+      "amount": 24800.0,
+      "amount_display": "$24,800.00",
+      "flags": [
+        "just-under-25000",
+        "keyword:consult",
+        "keyword:no-bid"
+      ],
+      "source_url": "https://www.miamiok.gov/DocumentCenter"
+    },
+    {
+      "date": "2026-04-20",
+      "payee": "Riverfront Development",
+      "amount": 15000.0,
+      "amount_display": "$15,000.00",
+      "flags": [
+        "round-number",
+        "keyword:emergency",
+        "keyword:reimburse"
+      ],
+      "source_url": "https://www.miamiok.gov/DocumentCenter"
+    }
+  ]
+}

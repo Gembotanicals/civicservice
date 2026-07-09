@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Budget — {{ site.name }}{% endblock %}
+{% block description %}Budget and spending tracker for {{ place.city }}, {{ place.state }} with automatic flags for large or unusual transactions.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Follow the money</h1>
+  <p class="lede">Where {{ place.city }}'s money comes from and where it goes. Figures below are ingested from official budget documents and check registers; each links back to its source.</p>
+  <div class="callout callout-info">
+    <strong>Flags are review leads, not accusations.</strong>
+    <p>An automatic flag (a large transfer, a no-bid item, a round-number payment) means "a human should look at this," not that anything improper happened. Most flagged items are perfectly routine.</p>
+  </div>
+</section>
+
+{% if budget and budget.totals %}
+<section class="wrap stat-row">
+  {% for label, value in budget.totals.items() %}
+  <div class="stat"><span class="stat-num">{{ value }}</span><span class="stat-label">{{ label }}</span></div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if budget and budget.by_category %}
+<section class="wrap">
+  <h2>Spending by category</h2>
+  <canvas id="budget-chart" height="120"></canvas>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script>
+    window.BUDGET = {{ budget | tojson }};
+  </script>
+</section>
+{% endif %}
+
+<section class="wrap">
+  <h2>Flagged transactions</h2>
+  <input id="tx-filter" class="filter-input" type="search" placeholder="Filter transactions…" oninput="filterRows('tx-filter','tx-table')">
+  <table id="tx-table" class="data-table">
+    <thead><tr><th>Date</th><th>Payee / description</th><th>Amount</th><th>Flags</th><th>Source</th></tr></thead>
+    <tbody>
+      {% for t in budget.flagged if budget and budget.flagged %}
+      <tr>
+        <td>{{ t.date }}</td>
+        <td>{{ t.payee }}</td>
+        <td class="num">{{ t.amount_display }}</td>
+        <td>{% for f in t.flags %}<span class="flag">{{ f }}</span>{% endfor %}</td>
+        <td>{% if t.source_url %}<a href="{{ t.source_url }}" rel="nofollow noopener">doc</a>{% else %}—{% endif %}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No budget data ingested yet. Run <code>pipelines/ingest_budget.py</code> with your city's check register or budget CSV/PDF.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<script>
+function filterRows(inputId, tableId){
+  var q=document.getElementById(inputId).value.toLowerCase();
+  document.querySelectorAll('#'+tableId+' tbody tr').forEach(function(tr){
+    tr.style.display = tr.textContent.toLowerCase().indexOf(q)>-1 ? '' : 'none';
+  });
+}
+document.addEventListener('DOMContentLoaded', function(){
+  if(window.BUDGET && window.BUDGET.by_category && window.Chart){
+    var b=window.BUDGET.by_category;
+    new Chart(document.getElementById('budget-chart'), {
+      type:'bar',
+      data:{ labels:Object.keys(b), datasets:[{ label:'Spending ($)', data:Object.values(b) }] },
+      options:{ plugins:{legend:{display:false}}, responsive:true }
+    });
+  }
+});
+</script>
+{% endblock %}

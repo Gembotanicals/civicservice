@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Meetings — {{ site.name }}{% endblock %}
+{% block description %}City council and board meetings for {{ place.city }}, {{ place.state }}: agendas, minutes, and transcripts.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Meetings &amp; transcripts</h1>
+  <p class="lede">Agendas, minutes, video, and searchable transcripts for {{ place.city }} public meetings.</p>
+  {% if vendors.video and vendors.video.platform == 'granicus' and vendors.video.granicus_subdomain %}
+  <p><a class="btn btn-ghost" href="https://{{ vendors.video.granicus_subdomain }}.granicus.com/ViewPublisher.php?view_id={{ vendors.video.granicus_view_id or 1 }}" rel="noopener">Official video portal →</a></p>
+  {% endif %}
+</section>
+
+<section class="wrap">
+  <input id="meeting-filter" class="filter-input" type="search" placeholder="Filter meetings by title, date, or keyword…" oninput="filterRows('meeting-filter','meeting-table')">
+  <table id="meeting-table" class="data-table">
+    <thead><tr><th>Date</th><th>Meeting</th><th>Transcript</th><th>Video</th><th>Source</th></tr></thead>
+    <tbody>
+      {% for m in meetings %}
+      <tr>
+        <td>{{ m.date }}</td>
+        <td>{{ m.title }}</td>
+        <td>{% if m.transcript_url %}<a href="{{ m.transcript_url }}">read →</a>{% else %}—{% endif %}</td>
+        <td>{% if m.video_url %}<a href="{{ m.video_url }}" rel="noopener">watch →</a>{% else %}—{% endif %}</td>
+        <td>{% if m.source_url %}<a href="{{ m.source_url }}" rel="nofollow noopener">official</a>{% else %}—{% endif %}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No meetings collected yet. Run <code>pipelines/collect_meetings.py</code> to populate this from the city's video system.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<script>
+function filterRows(inputId, tableId){
+  var q=document.getElementById(inputId).value.toLowerCase();
+  document.querySelectorAll('#'+tableId+' tbody tr').forEach(function(tr){
+    tr.style.display = tr.textContent.toLowerCase().indexOf(q)>-1 ? '' : 'none';
+  });
+}
+</script>
+{% endblock %}

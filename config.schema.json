@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Civic Transparency Kit — City Configuration",
+  "description": "One file describes an entire deployment. Copy examples/miami-ok/city.config.json, edit it for your city, and run `python build.py --config path/to/city.config.json`.",
+  "type": "object",
+  "required": ["site", "place", "records_law", "modules"],
+  "properties": {
+    "site": {
+      "type": "object",
+      "required": ["name", "org_name"],
+      "properties": {
+        "name": { "type": "string", "description": "Site title shown in header and <title>." },
+        "tagline": { "type": "string" },
+        "domain": { "type": "string", "description": "Canonical https URL, used for sitemap/OG tags." },
+        "org_name": { "type": "string", "description": "The independent organization operating the site." },
+        "org_url": { "type": "string" },
+        "contact_email": { "type": "string", "description": "Where corrections/records questions go. Required for a credible transparency site." },
+        "locale": { "type": "string", "default": "en-US" },
+        "timezone": { "type": "string", "default": "America/Chicago" }
+      }
+    },
+    "place": {
+      "type": "object",
+      "required": ["city", "state", "state_abbr"],
+      "properties": {
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "state_abbr": { "type": "string", "minLength": 2, "maxLength": 2 },
+        "county": { "type": "string" },
+        "population": { "type": "integer" },
+        "lat": { "type": "number" },
+        "lon": { "type": "number" },
+        "gov_website": { "type": "string" }
+      }
+    },
+    "disclaimer": { "type": "string", "description": "Shown site-wide. Establishes independence and a correction path. Strongly recommended." },
+    "records_law": {
+      "type": "object",
+      "required": ["state_statute_key"],
+      "properties": {
+        "state_statute_key": { "type": "string", "description": "Two-letter state key into data/records_laws.json (e.g. OK, CA, TX)." }
+      }
+    },
+    "vendors": {
+      "type": "object",
+      "description": "Which software the local government uses. Determines which scraper runs.",
+      "properties": {
+        "video": {
+          "type": "object",
+          "properties": {
+            "platform": { "enum": ["granicus", "youtube", "legistar", "none"] },
+            "granicus_subdomain": { "type": "string" },
+            "granicus_view_id": { "type": "integer" },
+            "youtube_channel_id": { "type": "string" }
+          }
+        },
+        "agendas": {
+          "type": "object",
+          "properties": {
+            "platform": { "enum": ["civicplus", "legistar", "primegov", "novusagenda", "manual", "none"] },
+            "base_url": { "type": "string" },
+            "legistar_client": { "type": "string", "description": "Legistar client code, e.g. 'chicago' for chicago.legistar.com." }
+          }
+        },
+        "documents": {
+          "type": "object",
+          "properties": { "document_center_url": { "type": "string" } }
+        }
+      }
+    },
+    "court_records": {
+      "type": "object",
+      "properties": {
+        "provider": { "enum": ["courtlistener", "oscn_courtlistener", "manual", "none"] },
+        "default_county": { "type": "string" },
+        "counties": { "type": "array", "items": { "type": "string" } },
+        "oscn_search_url": { "type": "string" }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "description": "Toggle each section on/off for this deployment.",
+      "properties": {
+        "resources": { "type": "boolean" },
+        "meetings": { "type": "boolean" },
+        "agenda_packets": { "type": "boolean" },
+        "budget": { "type": "boolean" },
+        "foia": { "type": "boolean" },
+        "court_search": { "type": "boolean" },
+        "officials": { "type": "boolean" },
+        "news_feed": { "type": "boolean" }
+      }
+    },
+    "officials": {
+      "type": "array",
+      "description": "Elected/appointed officials tracked with FACTUAL public-record data only. No surveillance framing; no unverified allegations restated as fact.",
+      "items": {
+        "type": "object",
+        "required": ["name", "office"],
+        "properties": {
+          "name": { "type": "string" },
+          "office": { "type": "string" },
+          "since": { "type": "string" },
+          "official_bio_url": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "resources": { "type": "object" },
+    "news_feed": { "type": "object" }
+  }
+}
