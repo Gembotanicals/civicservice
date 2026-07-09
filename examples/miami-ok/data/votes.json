@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-06-02",
+    "item": "Resolution adopting the FY2026-27 budget",
+    "result": "passed",
+    "votes": [
+      {
+        "official": "A. Sample-Mayor",
+        "vote": "yea"
+      },
+      {
+        "official": "B. Sample-Councilor",
+        "vote": "yea"
+      },
+      {
+        "official": "C. Sample-Councilor",
+        "vote": "nay"
+      }
+    ],
+    "source_url": "https://www.miamiok.gov/DocumentCenter"
+  },
+  {
+    "date": "2026-05-05",
+    "item": "Motion to approve no-bid consulting contract",
+    "result": "passed",
+    "votes": [
+      {
+        "official": "A. Sample-Mayor",
+        "vote": "yea"
+      },
+      {
+        "official": "B. Sample-Councilor",
+        "vote": "abstain"
+      },
+      {
+        "official": "C. Sample-Councilor",
+        "vote": "absent"
+      }
+    ],
+    "source_url": "https://www.miamiok.gov/DocumentCenter"
+  }
+]

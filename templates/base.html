@@ -30,8 +30,9 @@
       {% if modules.officials %}<a href="officials.html" class="{{ 'active' if active_page=='officials.html' }}">Officials</a>{% endif %}
       {% if modules.meetings %}<a href="meetings.html" class="{{ 'active' if active_page=='meetings.html' }}">Meetings</a>{% endif %}
       {% if modules.budget %}<a href="budget.html" class="{{ 'active' if active_page=='budget.html' }}">Budget</a>{% endif %}
-      {% if modules.foia %}<a href="foia.html" class="{{ 'active' if active_page=='foia.html' }}">Records Request</a>{% endif %}
-      {% if modules.court_search %}<a href="court-search.html" class="{{ 'active' if active_page=='court-search.html' }}">Court Search</a>{% endif %}
+      {% if modules.foia %}<a href="foia.html" class="{{ 'active' if active_page=='foia.html' }}">Records</a>{% endif %}
+      {% if modules.search %}<a href="search.html" class="{{ 'active' if active_page=='search.html' }}">Search</a>{% endif %}
+      {% if modules.alerts %}<a href="alerts.html" class="{{ 'active' if active_page=='alerts.html' }}">Alerts</a>{% endif %}
     </nav>
   </div>
 </header>
@@ -49,6 +50,20 @@
       {% if site.contact_email %}<p>Corrections &amp; questions: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
     </div>
     {% endif %}
+    <nav class="footer-nav">
+      {% if modules.officials %}<a href="officials.html">Officials</a>{% endif %}
+      {% if modules.meetings %}<a href="meetings.html">Meetings</a>{% endif %}
+      {% if modules.budget %}<a href="budget.html">Budget</a>{% endif %}
+      {% if modules.budget %}<a href="vendors.html">Vendors</a>{% endif %}
+      {% if modules.finance %}<a href="finance.html">Campaign finance</a>{% endif %}
+      {% if modules.foia %}<a href="foia.html">Records request</a>{% endif %}
+      {% if modules.tracker %}<a href="tracker.html">Request tracker</a>{% endif %}
+      {% if modules.court_search %}<a href="court-search.html">Court search</a>{% endif %}
+      {% if modules.search %}<a href="search.html">Transcript search</a>{% endif %}
+      {% if modules.alerts %}<a href="alerts.html">Alerts</a> <a href="rss.xml">RSS</a>{% endif %}
+      {% if modules.corrections %}<a href="corrections.html">Corrections</a>{% endif %}
+      {% if modules.tips %}<a href="tips.html">Submit a tip</a>{% endif %}
+    </nav>
     <div class="footer-meta">
       <span>&copy; {{ year }} {{ site.org_name }}{% if site.org_url %} · <a href="{{ site.org_url }}">{{ site.org_url }}</a>{% endif %}</span>
       <span>Built {{ build_time }} · <a href="https://github.com/">source</a> · Powered by Civic Transparency Kit</span>

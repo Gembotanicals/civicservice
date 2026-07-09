@@ -1,0 +1,11 @@
+recipient,donor,amount,date,employer
+A. Sample-Mayor,Riverfront Development LLC,2500,2025-09-14,Riverfront Development
+A. Sample-Mayor,Jane Smith,500,2025-10-02,Retired
+A. Sample-Mayor,Oklahoma Asphalt Co,2500,2025-10-20,Oklahoma Asphalt
+A. Sample-Mayor,Acme Engineering LLC,1500,2025-11-01,Acme Engineering
+A. Sample-Mayor,Small Donor Fund,150,2025-11-15,Various
+B. Sample-Councilor,Downtown Merchants PAC,1000,2025-08-30,Downtown Merchants
+B. Sample-Councilor,John Q. Public,250,2025-09-10,Teacher
+B. Sample-Councilor,Acme Engineering LLC,1000,2025-10-05,Acme Engineering
+C. Sample-Councilor,Neighborhood Alliance,300,2025-09-22,Nonprofit
+C. Sample-Councilor,Maria Lopez,200,2025-10-11,Nurse

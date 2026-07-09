@@ -50,17 +50,35 @@
     "agenda_packets": true,
     "budget": true,
     "foia": true,
+    "tracker": true,
     "court_search": true,
     "officials": true,
-    "news_feed": true
+    "finance": true,
+    "news_feed": true,
+    "alerts": true,
+    "search": true,
+    "corrections": true,
+    "tips": true
   },
   "officials": [
     {
-      "name": "Example Mayor",
+      "name": "A. Sample-Mayor",
       "office": "Mayor",
       "since": "2024",
       "official_bio_url": "https://www.miamiok.gov/Directory",
-      "notes": "Populate accountability data from public voting records, budget votes, and meeting attendance. Do not restate unverified allegations as fact."
+      "notes": "Placeholder. Replace with the real official. Accountability data comes from public voting records, budget votes, attendance, and campaign-finance filings — never from unverified allegations."
+    },
+    {
+      "name": "B. Sample-Councilor",
+      "office": "City Council, Ward 1",
+      "since": "2022",
+      "official_bio_url": "https://www.miamiok.gov/Directory"
+    },
+    {
+      "name": "C. Sample-Councilor",
+      "office": "City Council, Ward 2",
+      "since": "2023",
+      "official_bio_url": "https://www.miamiok.gov/Directory"
     }
   ],
   "resources": {

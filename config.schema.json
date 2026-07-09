@@ -84,11 +84,17 @@
         "resources": { "type": "boolean" },
         "meetings": { "type": "boolean" },
         "agenda_packets": { "type": "boolean" },
-        "budget": { "type": "boolean" },
-        "foia": { "type": "boolean" },
+        "budget": { "type": "boolean", "description": "Enables the budget page AND the vendors/contracts page." },
+        "foia": { "type": "boolean", "description": "Enables the records-request generator." },
+        "tracker": { "type": "boolean", "description": "Enables the records-request tracker + responsiveness scoreboard." },
         "court_search": { "type": "boolean" },
         "officials": { "type": "boolean" },
-        "news_feed": { "type": "boolean" }
+        "finance": { "type": "boolean", "description": "Enables the campaign-finance page." },
+        "news_feed": { "type": "boolean" },
+        "alerts": { "type": "boolean", "description": "Enables the change/alerts page + RSS feed." },
+        "search": { "type": "boolean", "description": "Enables full-text transcript search." },
+        "corrections": { "type": "boolean", "description": "Enables the public corrections form + log." },
+        "tips": { "type": "boolean", "description": "Enables the tip-intake page." }
       }
     },
     "officials": {

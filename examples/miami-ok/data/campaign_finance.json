@@ -1,0 +1,79 @@
+{
+  "officials": [
+    {
+      "name": "A. Sample-Mayor",
+      "total_raised": 7150.0,
+      "total_raised_display": "$7,150.00",
+      "contribution_count": 5,
+      "top_donors": [
+        {
+          "donor": "Riverfront Development LLC",
+          "amount": 2500.0,
+          "amount_display": "$2,500.00"
+        },
+        {
+          "donor": "Oklahoma Asphalt Co",
+          "amount": 2500.0,
+          "amount_display": "$2,500.00"
+        },
+        {
+          "donor": "Acme Engineering LLC",
+          "amount": 1500.0,
+          "amount_display": "$1,500.00"
+        },
+        {
+          "donor": "Jane Smith",
+          "amount": 500.0,
+          "amount_display": "$500.00"
+        },
+        {
+          "donor": "Small Donor Fund",
+          "amount": 150.0,
+          "amount_display": "$150.00"
+        }
+      ]
+    },
+    {
+      "name": "B. Sample-Councilor",
+      "total_raised": 2250.0,
+      "total_raised_display": "$2,250.00",
+      "contribution_count": 3,
+      "top_donors": [
+        {
+          "donor": "Downtown Merchants PAC",
+          "amount": 1000.0,
+          "amount_display": "$1,000.00"
+        },
+        {
+          "donor": "Acme Engineering LLC",
+          "amount": 1000.0,
+          "amount_display": "$1,000.00"
+        },
+        {
+          "donor": "John Q. Public",
+          "amount": 250.0,
+          "amount_display": "$250.00"
+        }
+      ]
+    },
+    {
+      "name": "C. Sample-Councilor",
+      "total_raised": 500.0,
+      "total_raised_display": "$500.00",
+      "contribution_count": 2,
+      "top_donors": [
+        {
+          "donor": "Neighborhood Alliance",
+          "amount": 300.0,
+          "amount_display": "$300.00"
+        },
+        {
+          "donor": "Maria Lopez",
+          "amount": 200.0,
+          "amount_display": "$200.00"
+        }
+      ]
+    }
+  ],
+  "note": "Imported from public campaign-finance filings. Figures are a factual restatement of amounts reported to the relevant elections authority and are sourced to those filings; they imply nothing about intent."
+}

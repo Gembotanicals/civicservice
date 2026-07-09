@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Vendors & contracts — {{ site.name }}{% endblock %}
+{% block description %}Who {{ place.city }} pays, how much, and how often — with flags for payments that cluster near bid thresholds.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Vendors &amp; contracts</h1>
+  <p class="lede">Who the city pays, ranked by total dollars. Repeated payments to one vendor, or amounts that cluster just under a bid threshold, are worth a closer look — but on their own they're routine.</p>
+  <div class="callout callout-info"><strong>Review leads, not accusations.</strong><p>A vendor appearing near the top just means they do a lot of business with the city. Threshold clustering is a question to ask, not an answer.</p></div>
+</section>
+
+<section class="wrap">
+  {% if budget and budget.by_vendor %}
+  <table class="data-table">
+    <thead><tr><th>Vendor / payee</th><th>Total paid</th><th>Payments</th><th>Flags</th></tr></thead>
+    <tbody>
+      {% for v in budget.by_vendor %}
+      <tr>
+        <td>{{ v.vendor }}</td>
+        <td class="num">{{ v.total_display }}</td>
+        <td class="num">{{ v.count }}</td>
+        <td>{% for f in v.flags %}<span class="flag">{{ f }}</span>{% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No vendor data yet. Run <code>pipelines/ingest_budget.py &lt;config&gt; check_register.csv</code> and rebuild.</p>
+  {% endif %}
+</section>
+{% endblock %}

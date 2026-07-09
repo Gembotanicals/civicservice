@@ -1,0 +1,62 @@
+{
+  "checked": 11,
+  "ok": 0,
+  "broken": [
+    {
+      "url": "https://www.miamiok.gov/DocumentCenter",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "budget.json:source_url"
+    },
+    {
+      "url": "https://miamiok.granicus.com/MediaPlayer.php?view_id=1&clip_id=675",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "meetings.json:video_url"
+    },
+    {
+      "url": "https://miamiok.granicus.com/MediaPlayer.php?view_id=1&clip_id=668",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "meetings.json:video_url"
+    },
+    {
+      "url": "https://www.miamiok.gov/Directory",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "config:resources.links"
+    },
+    {
+      "url": "https://www.miamiok.gov/Calendar.aspx",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "config:resources.links"
+    },
+    {
+      "url": "https://www.miamiok.gov/FAQ.aspx",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "config:resources.links"
+    },
+    {
+      "url": "https://oklahoma.gov/elections.html",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "config:resources.links"
+    },
+    {
+      "url": "https://www.oge.com",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "config:resources.utilities"
+    },
+    {
+      "url": "https://www.miamiok.gov/242/Utility-Billing",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "config:resources.utilities"
+    },
+    {
+      "url": "https://www.grda.com",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "config:resources.utilities"
+    },
+    {
+      "url": "https://www.miamiok.gov",
+      "status": "error: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "source": "config:place.gov_website"
+    }
+  ],
+  "generated": "2026-07-09 05:28 UTC"
+}

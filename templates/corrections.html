@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Corrections — {{ site.name }}{% endblock %}
+{% block description %}Request a correction to anything published on {{ site.name }}.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Corrections</h1>
+  <p class="lede">Accuracy is the whole point. If anything here is wrong, tell us — we'll review it against the source and fix or annotate it promptly.</p>
+</section>
+
+<section class="wrap foia-grid">
+  <form class="foia-form" onsubmit="return sendCorrection(event)">
+    <label>What page or item?<input type="text" id="cx-item" placeholder="e.g. Budget page, the $50,000 legal payment"></label>
+    <label>What's inaccurate?<textarea id="cx-issue" rows="3" placeholder="Describe what's wrong."></textarea></label>
+    <label>What's correct? (and your source)<textarea id="cx-fix" rows="3" placeholder="The accurate information, and a link or citation if you have one."></textarea></label>
+    <label>Your email (optional, so we can follow up)<input type="email" id="cx-email" placeholder="you@example.com"></label>
+    <button class="btn" type="submit">Send correction</button>
+    <p class="section-note">This opens a pre-filled email to our team. Nothing is published automatically.</p>
+  </form>
+
+  <div>
+    <h2>Corrections log</h2>
+    {% if corrections %}
+    <ul class="corrections-log">
+      {% for c in corrections %}
+      <li><strong>{{ c.date }}</strong> — {{ c.summary }}{% if c.item %} <span class="section-note">({{ c.item }})</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="section-note">No corrections logged yet. When we make one, it's recorded here in the open.</p>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+function sendCorrection(e){
+  e.preventDefault();
+  var cfg = window.SITE_CONFIG || {};
+  var to = "{{ site.contact_email }}";
+  var body = "Item: "+val('cx-item')+"\n\nInaccuracy: "+val('cx-issue')+"\n\nCorrect info / source: "+val('cx-fix')+"\n\nFrom: "+val('cx-email');
+  window.location.href = "mailto:"+to+"?subject="+encodeURIComponent("Correction request — {{ site.name }}")+"&body="+encodeURIComponent(body);
+  return false;
+}
+function val(id){return (document.getElementById(id).value||'').trim();}
+</script>
+{% endblock %}

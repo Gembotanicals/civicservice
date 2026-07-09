@@ -30,6 +30,17 @@
 </section>
 {% endif %}
 
+{% if budget and budget.by_year and budget.by_year|length > 1 %}
+<section class="wrap">
+  <h2>Spending over time</h2>
+  <canvas id="year-chart" height="110"></canvas>
+</section>
+{% endif %}
+
+<section class="wrap">
+  <p><a href="vendors.html">See spending by vendor / contractor →</a></p>
+</section>
+
 <section class="wrap">
   <h2>Flagged transactions</h2>
   <input id="tx-filter" class="filter-input" type="search" placeholder="Filter transactions…" oninput="filterRows('tx-filter','tx-table')">
@@ -64,6 +75,15 @@ document.addEventListener('DOMContentLoaded', function(){
     new Chart(document.getElementById('budget-chart'), {
       type:'bar',
       data:{ labels:Object.keys(b), datasets:[{ label:'Spending ($)', data:Object.values(b) }] },
+      options:{ plugins:{legend:{display:false}}, responsive:true }
+    });
+  }
+  var yc=document.getElementById('year-chart');
+  if(yc && window.BUDGET && window.BUDGET.by_year && window.Chart){
+    var y=window.BUDGET.by_year;
+    new Chart(yc, {
+      type:'line',
+      data:{ labels:Object.keys(y), datasets:[{ label:'Spending by year ($)', data:Object.values(y), tension:0.2, fill:false }] },
       options:{ plugins:{legend:{display:false}}, responsive:true }
     });
   }

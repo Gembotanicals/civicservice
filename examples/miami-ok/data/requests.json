@@ -1,0 +1,29 @@
+[
+  {
+    "id": "req-2026-003",
+    "agency": "City Clerk, City of Miami",
+    "summary": "All check registers for the water/sewer utility fund, Jan 1 2026 – present",
+    "filed": "2026-06-25",
+    "status": "open",
+    "response_url": "",
+    "response_note": ""
+  },
+  {
+    "id": "req-2026-002",
+    "agency": "City Manager's Office",
+    "summary": "Budget-transfer records approved under delegated authority, FY2026",
+    "filed": "2026-05-30",
+    "status": "partially_fulfilled",
+    "response_url": "",
+    "response_note": "Provided 3 of 5 transfers; two withheld pending review"
+  },
+  {
+    "id": "req-2026-001",
+    "agency": "City Clerk, City of Miami",
+    "summary": "Executive-session minutes and statutory basis for closures, Q1 2026",
+    "filed": "2026-04-10",
+    "status": "fulfilled",
+    "response_url": "https://www.miamiok.gov/DocumentCenter",
+    "response_note": "Provided as searchable PDF"
+  }
+]

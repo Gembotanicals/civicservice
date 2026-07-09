@@ -78,22 +78,50 @@ def main() -> None:
 
     total = 0.0
     by_category: dict[str, float] = {}
+    by_year: dict[str, float] = {}
+    vendor_totals: dict[str, float] = {}
+    vendor_counts: dict[str, int] = {}
+    vendor_amounts: dict[str, list] = {}
     flagged = []
     for r in rows:
         amt = money(r.get("amount", ""))
         total += amt
         cat = (r.get("category") or "Uncategorized").strip()
         by_category[cat] = round(by_category.get(cat, 0.0) + amt, 2)
+        year = (r.get("date") or "")[:4]
+        if year:
+            by_year[year] = round(by_year.get(year, 0.0) + amt, 2)
+        payee = (r.get("payee") or r.get("description") or "(unspecified)").strip()
+        vendor_totals[payee] = round(vendor_totals.get(payee, 0.0) + amt, 2)
+        vendor_counts[payee] = vendor_counts.get(payee, 0) + 1
+        vendor_amounts.setdefault(payee, []).append(amt)
         fl = flags_for(amt, (r.get("description") or "") + " " + (r.get("payee") or ""), args)
         if fl:
             flagged.append({
                 "date": r.get("date", ""),
-                "payee": r.get("payee") or r.get("description") or "(unspecified)",
+                "payee": payee,
                 "amount": amt,
                 "amount_display": fmt(amt),
                 "flags": fl,
                 "source_url": r.get("source_url", ""),
             })
+
+    # Per-vendor rollup with threshold-clustering + frequency flags.
+    by_vendor = []
+    for v, tot in sorted(vendor_totals.items(), key=lambda kv: kv[1], reverse=True):
+        vflags = []
+        if vendor_counts[v] >= 5:
+            vflags.append("frequent-payee")
+        near = sum(1 for a in vendor_amounts[v] for t in THRESHOLDS if t - args.threshold_gap <= a < t)
+        if near >= 2:
+            vflags.append("clusters-under-threshold")
+        by_vendor.append({
+            "vendor": v,
+            "total": tot,
+            "total_display": fmt(tot),
+            "count": vendor_counts[v],
+            "flags": vflags,
+        })
 
     flagged.sort(key=lambda x: x["amount"], reverse=True)
     budget = {
@@ -103,6 +131,8 @@ def main() -> None:
             "Flagged for review": str(len(flagged)),
         },
         "by_category": {k: v for k, v in sorted(by_category.items(), key=lambda kv: kv[1], reverse=True)},
+        "by_year": {k: by_year[k] for k in sorted(by_year)},
+        "by_vendor": by_vendor,
         "flagged": flagged,
     }
     write_json(data_dir_for(args.config) / "budget.json", budget)

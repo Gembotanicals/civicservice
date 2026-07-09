@@ -1,0 +1,12 @@
+[
+  {
+    "date": "2026-06-18",
+    "item": "Budget page",
+    "summary": "Corrected a vendor total that double-counted one invoice; figure now matches the source check register."
+  },
+  {
+    "date": "2026-05-02",
+    "item": "Meetings archive",
+    "summary": "Fixed a meeting date that was off by one day versus the official agenda."
+  }
+]

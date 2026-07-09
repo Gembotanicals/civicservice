@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Alerts — {{ site.name }}{% endblock %}
+{% block description %}Recent changes to {{ place.city }} public records: new meetings, agenda packets, and flagged transactions.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>What changed</h1>
+  <p class="lede">Every time a new meeting posts, an agenda packet drops, or a transaction gets flagged for review, it shows up here.</p>
+  <p><a class="btn btn-ghost" href="rss.xml">Subscribe via RSS</a> <span class="section-note">Paste the RSS link into any reader to get pinged automatically. Email alerts can be added with a serverless function — see the README.</span></p>
+</section>
+
+<section class="wrap">
+  {% if changes %}
+  <ol class="timeline">
+    {% for c in changes %}
+    <li class="timeline-item">
+      <span class="t-type t-{{ c.type }}">{{ c.type|replace('_',' ') }}</span>
+      <div class="t-body">
+        <strong>{{ c.title }}</strong>
+        {% if c.detail %}<p>{{ c.detail }}</p>{% endif %}
+        <div class="t-meta">{{ c.date }}{% if c.url %} · <a href="{{ c.url }}" rel="nofollow noopener">source</a>{% endif %}</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>No changes recorded yet. Run <code>pipelines/detect_changes.py</code> on a schedule (it's already in the CI workflow) and this fills in automatically.</p>
+  {% endif %}
+</section>
+{% endblock %}

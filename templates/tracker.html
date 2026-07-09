@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Records request tracker — {{ site.name }}{% endblock %}
+{% block description %}Track open-records requests to {{ place.city }}: due dates, responses, and agency responsiveness.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Records request tracker</h1>
+  <p class="lede">Every records request we file, its statutory due date under {{ law.name }}, and how the agency responded. Due dates are computed from the {% if law.deadline_days %}{{ law.deadline_days }}-business-day{% else %}statutory{% endif %} response window.</p>
+</section>
+
+{% set open_ct = requests | selectattr('status','equalto','open') | list | length %}
+{% set overdue_ct = requests | selectattr('overdue') | list | length %}
+{% set done_ct = requests | selectattr('status','equalto','fulfilled') | list | length %}
+<section class="wrap stat-row">
+  <div class="stat"><span class="stat-num">{{ requests|length }}</span><span class="stat-label">Requests filed</span></div>
+  <div class="stat"><span class="stat-num">{{ open_ct }}</span><span class="stat-label">Still open</span></div>
+  <div class="stat"><span class="stat-num">{{ overdue_ct }}</span><span class="stat-label">Overdue</span></div>
+  <div class="stat"><span class="stat-num">{{ done_ct }}</span><span class="stat-label">Fulfilled</span></div>
+</section>
+
+<section class="wrap">
+  <table class="data-table">
+    <thead><tr><th>Filed</th><th>Agency</th><th>Records sought</th><th>Due</th><th>Status</th><th>Response</th></tr></thead>
+    <tbody>
+      {% for r in requests %}
+      <tr>
+        <td>{{ r.filed }}</td>
+        <td>{{ r.agency }}</td>
+        <td>{{ r.summary }}</td>
+        <td>{{ r.due or '—' }}{% if r.overdue %} <span class="flag">overdue</span>{% endif %}</td>
+        <td><span class="status status-{{ r.status }}">{{ r.status }}</span></td>
+        <td>{% if r.response_url %}<a href="{{ r.response_url }}" rel="noopener">documents →</a>{% elif r.response_note %}{{ r.response_note }}{% else %}—{% endif %}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No requests logged yet. Add them with <code>pipelines/track_request.py</code> or edit <code>data/requests.json</code>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="section-note">Don't have a request to file yet? <a href="foia.html">Generate one →</a></p>
+</section>
+{% endblock %}

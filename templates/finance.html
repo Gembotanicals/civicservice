@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Campaign finance — {{ site.name }}{% endblock %}
+{% block description %}Who funds {{ place.city }} officials, from public campaign-finance filings.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Campaign finance</h1>
+  <p class="lede">Where officials' campaign money comes from, from public filings. Money in the door is a fact; what it means is for you to weigh alongside how they vote.</p>
+  {% if campaign_finance and campaign_finance.note %}<p class="section-note">{{ campaign_finance.note }}</p>{% endif %}
+</section>
+
+<section class="wrap">
+  {% if campaign_finance and campaign_finance.officials %}
+    {% for o in campaign_finance.officials %}
+    <article class="official-card">
+      <div class="official-head">
+        <div>
+          <h2>{{ o.name }}</h2>
+          <p class="official-office">{{ o.contribution_count }} contributions</p>
+        </div>
+        <div class="score"><span class="score-num">{{ o.total_raised_display }}</span><span class="score-label">Total raised</span></div>
+      </div>
+      {% if o.top_donors %}
+      <table class="data-table">
+        <thead><tr><th>Top donor</th><th>Amount</th></tr></thead>
+        <tbody>
+          {% for d in o.top_donors %}
+          <tr><td>{{ d.donor }}</td><td class="num">{{ d.amount_display }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </article>
+    {% endfor %}
+  {% else %}
+  <p>No campaign-finance data yet. Import a contributions CSV with <code>pipelines/ingest_campaign_finance.py &lt;config&gt; contributions.csv</code> and rebuild.</p>
+  {% endif %}
+</section>
+{% endblock %}

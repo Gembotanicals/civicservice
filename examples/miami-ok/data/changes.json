@@ -1,0 +1,23 @@
+[
+  {
+    "date": "2026-07-08",
+    "type": "agenda_packet",
+    "title": "New agenda packet posted: 07/08/2026 #5975",
+    "detail": "1 page, 0 money references.",
+    "url": "https://www.miamiok.gov/AgendaCenter"
+  },
+  {
+    "date": "2026-06-02",
+    "type": "budget_flag",
+    "title": "Flagged transaction: City Manager — budget transfer between funds",
+    "detail": "$120,000.00 — flags: large, round-number.",
+    "url": "https://www.miamiok.gov/DocumentCenter"
+  },
+  {
+    "date": "2026-06-02",
+    "type": "meeting",
+    "title": "New meeting posted: Miami City Council — Regular Meeting",
+    "detail": "Video and agenda now available.",
+    "url": "https://miamiok.granicus.com/MediaPlayer.php?view_id=1&clip_id=675"
+  }
+]

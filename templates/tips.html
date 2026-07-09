@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Submit a tip — {{ site.name }}{% endblock %}
+{% block description %}Share information about {{ place.city }} government with our team. Tips are reviewed, not published raw.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Submit a tip</h1>
+  <p class="lede">Know something about how {{ place.city }} is run? Send it our way. We review every tip and chase down the public records behind it — we don't publish raw, unverified tips.</p>
+</section>
+
+<section class="wrap">
+  <div class="callout callout-info">
+    <strong>Read this first.</strong>
+    <ul>
+      <li><strong>If a crime is in progress or someone is in danger, call 911.</strong> To report a crime, contact law enforcement or the appropriate authority directly — a tip to us is not a report to police.</li>
+      <li>We verify tips against public records before anything is published. Sending a tip is not a guarantee it will be posted.</li>
+      <li>Don't send anything you obtained illegally, and don't include others' private personal information (home addresses, SSNs, medical/financial details).</li>
+      <li>We can't promise legal confidentiality. If you need protection, consider talking to a lawyer or an official whistleblower channel.</li>
+    </ul>
+  </div>
+
+  <form class="foia-form" onsubmit="return sendTip(event)" style="max-width:640px">
+    <label>What's going on?<textarea id="tp-what" rows="4" placeholder="Describe what you're seeing."></textarea></label>
+    <label>What records or evidence point to it? (public records preferred)<textarea id="tp-evidence" rows="3" placeholder="Meeting dates, document names, budget line items, links…"></textarea></label>
+    <label>How can we reach you? (optional)<input type="email" id="tp-email" placeholder="you@example.com"></label>
+    <button class="btn" type="submit">Send tip</button>
+    <p class="section-note">This opens a pre-filled email to our team.</p>
+  </form>
+</section>
+
+<script>
+function sendTip(e){
+  e.preventDefault();
+  var to = "{{ site.contact_email }}";
+  var body = "Tip: "+val('tp-what')+"\n\nRecords/evidence: "+val('tp-evidence')+"\n\nContact: "+val('tp-email');
+  window.location.href = "mailto:"+to+"?subject="+encodeURIComponent("Tip — {{ site.name }}")+"&body="+encodeURIComponent(body);
+  return false;
+}
+function val(id){return (document.getElementById(id).value||'').trim();}
+</script>
+{% endblock %}

@@ -2,12 +2,18 @@
 
 A configuration-driven static-site generator for local-government transparency. Point it at any US city, fill in one config file, and it builds a clean, fast, free-to-host website with:
 
-- **Meetings & transcripts** — pulls the public meeting archive from the city's own video system (Granicus, Legistar, or a YouTube channel).
+- **Meetings & transcripts** — pulls the public meeting archive from the city's own video system (Granicus, Legistar, or a YouTube channel), with optional Whisper transcription.
+- **Full-text transcript search** — search every meeting and agenda packet for a topic or a name, client-side, no server.
 - **Agenda-packet watch** — downloads agenda PDFs, transcribes them, and counts dollar references as neutral review leads.
-- **Follow the money** — ingests a check register / budget export and flags large, round-number, just-under-threshold, or keyword-matched transactions for human review.
+- **Follow the money** — ingests a check register / budget export and flags large, round-number, just-under-threshold, or keyword-matched transactions; charts spending by category and by year.
+- **Vendors & contracts** — ranks who the city pays, with flags for frequent payees and payments clustering near bid thresholds.
 - **Records-request generator** — produces a correct open-records request under the right statute for all 50 states + DC.
+- **Records-request tracker** — logs every request with an auto-computed statutory due date, overdue flags, and an agency-responsiveness scoreboard.
+- **Change alerts + RSS** — a feed of what changed (new meetings, packets, flagged transactions) that residents can subscribe to.
 - **Court records search** — searches public federal appellate records (CourtListener) and links out to state trial-court systems.
-- **Officials & accountability** — tracks who holds office with public-record data only.
+- **Officials & accountability** — who holds office, with a scorecard built from real voting records, attendance, and campaign-finance filings — facts only.
+- **Campaign finance** — imports contribution filings and shows top donors per official.
+- **Corrections & tips** — a public corrections form with an open corrections log, plus a responsible tip-intake page.
 - **City resources directory** — the useful links residents actually need.
 
 It's the same toolkit behind sites like ExposeMiamiOK, rebuilt to be reusable, deployable in minutes, and built on a foundation that keeps you credible and out of court.
@@ -47,7 +53,20 @@ cp -r examples/miami-ok examples/your-city
 python build.py --config examples/your-city/city.config.json --out site --serve
 ```
 
-That's it. Deploy the `site/` folder to GitHub Pages, Cloudflare Pages, or Netlify.
+That's it. Deploy to Vercel, GitHub Pages, Cloudflare Pages, or Netlify.
+
+## Deploy on Vercel
+
+`vercel.json` is already set up. Two ways:
+
+1. **Dashboard** — import the GitHub repo at vercel.com. Vercel reads `vercel.json`, runs the Python build (`pip3 install -r requirements.txt && python3 build.py --config examples/miami-ok/city.config.json --out public`), and serves the `public/` output. Every push auto-deploys.
+2. **CLI** — `npm i -g vercel`, then `vercel` (preview) or `vercel --prod`.
+
+To point it at a different city, change the `--config` path in `vercel.json`.
+
+Data stays fresh automatically: the workflow in `ci/deploy.yml` re-runs the collection pipelines on a daily schedule and commits any new data, which triggers a fresh Vercel deploy. (Move it to `.github/workflows/` to activate — see `ci/README.md`.)
+
+> If a Vercel build ever can't find Python, use the `pages` job in `ci/deploy.yml` (set `if: true`) to build in GitHub Actions instead, or run `vercel --prod` locally where Python is available.
 
 ---
 
@@ -77,13 +96,36 @@ The site renders fine with empty data. To populate it, run the pipelines — eac
 
 ```bash
 cd pipelines
-python collect_meetings.py ../examples/your-city/city.config.json
-python collect_agendas.py  ../examples/your-city/city.config.json --seed agenda_urls.txt
-python collect_news.py     ../examples/your-city/city.config.json
-python ingest_budget.py    ../examples/your-city/city.config.json check_register.csv
+python collect_meetings.py       ../examples/your-city/city.config.json
+python collect_agendas.py        ../examples/your-city/city.config.json --seed agenda_urls.txt
+python collect_news.py           ../examples/your-city/city.config.json
+python ingest_budget.py          ../examples/your-city/city.config.json check_register.csv
+python ingest_campaign_finance.py ../examples/your-city/city.config.json contributions.csv
+python transcribe_meetings.py    ../examples/your-city/city.config.json --limit 3   # optional, needs whisper + yt-dlp
+python build_search_index.py     ../examples/your-city/city.config.json
+python extract_votes.py          ../examples/your-city/city.config.json
+python detect_changes.py         ../examples/your-city/city.config.json
+python check_links.py            ../examples/your-city/city.config.json --fail-on-broken
+python track_request.py          ../examples/your-city/city.config.json add --id req-001 --agency "City Clerk" --summary "..." --filed 2026-07-01
 ```
 
-Then rebuild. The included GitHub Action (`.github/workflows/deploy.yml`) runs collection + build + deploy on a daily schedule so a deployed site stays fresh with zero maintenance.
+Then rebuild. `ci/deploy.yml` runs the collection pipelines on a daily schedule and commits fresh data, so a deployed site stays current with zero maintenance.
+
+### What each pipeline writes
+
+| Pipeline | Output | Feeds |
+|---|---|---|
+| `collect_meetings.py` | `meetings.json` | Meetings page |
+| `collect_agendas.py` | `agenda_packets.json`, `text/*.txt` | Home, search |
+| `transcribe_meetings.py` | `transcripts/*.txt` | Search |
+| `build_search_index.py` | `search_index.json` | Transcript search |
+| `ingest_budget.py` | `budget.json` (totals, by-category, by-year, by-vendor, flagged) | Budget, vendors |
+| `ingest_campaign_finance.py` | `campaign_finance.json` | Finance, officials |
+| `extract_votes.py` | `votes.json` (from `votes_manual.json` + heuristics) | Officials scorecard |
+| `detect_changes.py` | `changes.json` | Alerts, RSS |
+| `check_links.py` | `link_report.json` | CI source-link integrity |
+| `track_request.py` | `requests.json` | Request tracker |
+| `collect_news.py` | `news.json` | Home media feed |
 
 ---
 
@@ -92,39 +134,35 @@ Then rebuild. The included GitHub Action (`.github/workflows/deploy.yml`) runs c
 ```
 build.py                 Static-site generator (Jinja2)
 config.schema.json       Documented schema for city.config.json
+vercel.json              Vercel build + security headers
 requirements.txt
-templates/               Page templates (base, index, officials, meetings, budget, foia, court)
+templates/               13 page templates (index, officials, meetings, budget, vendors,
+                         finance, foia, tracker, court-search, alerts, search,
+                         corrections, tips) + base layout
 assets/                  CSS + JS shipped to every build
 data/
   records_laws.json      50-state + DC + federal records-law citations
   foia_targets.json      Records-request building blocks
 pipelines/               collect_meetings / collect_agendas / collect_news / ingest_budget
-examples/miami-ok/       A complete working deployment you can copy
-.github/workflows/       Scheduled build + GitHub Pages deploy
+                         ingest_campaign_finance / transcribe_meetings / build_search_index
+                         extract_votes / detect_changes / check_links / track_request
+examples/miami-ok/       A complete working deployment you can copy (with sample data)
+ci/deploy.yml            Scheduled data-refresh workflow (+ optional Pages deploy)
 ```
 
 ---
 
 ## Roadmap — ideas worth adding
 
-Grouped by how much they strengthen accountability vs. effort.
+**Shipped in v2** (all of the below are built):
+change-detection + alerts with RSS; Whisper meeting transcription + full-text transcript search; campaign-finance import; records-request tracker with auto due-dates and a responsiveness scoreboard; budget-over-time charts; vendor/contract graph with threshold-clustering flags; voting-record scorecards (manual + heuristic extraction); public corrections form + open log; CI source-link checker; responsible tip intake.
 
-**High-value, low-lift**
-- **Change-detection & alerts** — email/RSS when a new agenda posts, a budget doc changes, or a flagged transaction appears. This is the single most useful feature for engaged residents.
-- **Meeting transcription + search** — run Whisper on meeting audio, then full-text search across every meeting ("every time 'water rate' was discussed").
-- **Campaign-finance import** — pull state campaign-finance filings for tracked officials and chart donors vs. votes.
-- **"Explain this packet" summaries** — an LLM summary of each agenda packet with links back to the exact page; clearly labeled as a machine summary.
-
-**High-value, more effort**
-- **Public records request tracker** — log requests, due dates (auto-computed from the state deadline), responses, and appeal status; publish a scoreboard of agency responsiveness.
-- **Budget-over-time** — multi-year comparison, per-capita spending, department trend lines.
-- **Contract/vendor graph** — who gets paid, how often, and whether awards cluster around bid thresholds.
-- **Voting record extraction** — parse minutes into per-official vote records and an attendance/participation score.
-
-**Trust & safety features (build these regardless)**
-- **Correction workflow** — a public "request a correction" form and a visible corrections log.
-- **Source-link checker** — CI job that flags dead primary-source links so nothing is ever unsupported.
-- **Tip intake** — a form that routes tips to the operators (and reminds submitters to also report crimes to the proper authorities) — *without* publishing raw, unverified tips.
+**Still on the table**
+- **"Explain this packet" summaries** — an LLM summary of each agenda packet with links back to the exact page, clearly labeled as machine-generated (needs a bring-your-own-key LLM step, so it's kept optional).
+- **Donors-vs-votes correlation** — cross-reference the finance and voting datasets to surface where a large donor had business before the council.
+- **Per-capita + department trend lines** — richer budget analytics once multiple years are loaded.
+- **Email alert delivery** — a Vercel serverless function on top of the existing RSS feed (needs an email provider + secret).
+- **Multi-city index** — one deployment covering several towns from multiple config files.
 
 **Deliberately out of scope**
 - Surveillance/"target"/"watchlist" framing of named individuals.

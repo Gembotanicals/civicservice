@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Search transcripts — {{ site.name }}{% endblock %}
+{% block description %}Full-text search across {{ place.city }} meeting and agenda-packet transcripts.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Search the record</h1>
+  <p class="lede">Full-text search across every meeting and agenda-packet transcript we've collected. Try a topic like <em>water rate</em>, <em>bond</em>, or a person's name.</p>
+</section>
+
+<section class="wrap">
+  <input id="q" class="filter-input" type="search" placeholder="Search transcripts…" autofocus>
+  <p id="search-stat" class="section-note"></p>
+  <div id="search-results"></div>
+</section>
+
+<script>
+let INDEX = [];
+fetch('assets/search_index.json').then(r => r.ok ? r.json() : []).then(d => {
+  INDEX = d || [];
+  document.getElementById('search-stat').textContent =
+    INDEX.length ? INDEX.length + ' documents indexed.' : 'No transcripts indexed yet — run pipelines/build_search_index.py.';
+});
+
+const qEl = document.getElementById('q');
+const out = document.getElementById('search-results');
+let timer;
+qEl.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 150); });
+
+function run() {
+  const q = qEl.value.trim().toLowerCase();
+  if (q.length < 2) { out.innerHTML = ''; return; }
+  const terms = q.split(/\s+/);
+  const hits = [];
+  for (const doc of INDEX) {
+    const text = (doc.text || '').toLowerCase();
+    const hay = (doc.title || '').toLowerCase() + ' ' + text;
+    if (terms.every(t => hay.includes(t))) {
+      hits.push({ doc, snippet: snippet(doc.text || '', terms[0]) });
+    }
+  }
+  document.getElementById('search-stat').textContent = hits.length + ' match' + (hits.length === 1 ? '' : 'es');
+  out.innerHTML = hits.slice(0, 50).map(h =>
+    '<article class="search-hit"><div class="t-meta">' +
+    esc(h.doc.type || '') + ' · ' + esc(h.doc.date || '') + '</div>' +
+    '<strong>' + esc(h.doc.title || 'Untitled') + '</strong>' +
+    (h.doc.url ? ' — <a href="' + h.doc.url + '" rel="nofollow noopener">source</a>' : '') +
+    '<p class="snippet">' + h.snippet + '</p></article>'
+  ).join('');
+}
+
+function snippet(text, term) {
+  const i = text.toLowerCase().indexOf(term);
+  if (i < 0) return esc(text.slice(0, 180)) + '…';
+  const start = Math.max(0, i - 90);
+  const frag = text.slice(start, i + 90);
+  return (start > 0 ? '…' : '') + esc(frag).replace(new RegExp('(' + escRe(term) + ')', 'ig'), '<mark>$1</mark>') + '…';
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+</script>
+{% endblock %}

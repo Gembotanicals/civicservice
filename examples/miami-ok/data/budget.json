@@ -1,16 +1,82 @@
 {
   "totals": {
-    "Total transactions": "8",
-    "Total spending": "$345,360.63",
-    "Flagged for review": "6"
+    "Total transactions": "13",
+    "Total spending": "$577,615.83",
+    "Flagged for review": "10"
   },
   "by_category": {
+    "Public Works": 282000.0,
+    "Contracts": 123900.0,
     "Transfers": 120000.0,
-    "Public Works": 100000.0,
-    "Contracts": 74300.0,
     "Legal": 50000.0,
-    "Operations": 1060.63
+    "Operations": 1715.83
   },
+  "by_year": {
+    "2025": 232255.2,
+    "2026": 345360.63
+  },
+  "by_vendor": [
+    {
+      "vendor": "Oklahoma Asphalt Co",
+      "total": 157000.0,
+      "total_display": "$157,000.00",
+      "count": 2,
+      "flags": []
+    },
+    {
+      "vendor": "Riverfront Development",
+      "total": 125000.0,
+      "total_display": "$125,000.00",
+      "count": 2,
+      "flags": []
+    },
+    {
+      "vendor": "City Manager",
+      "total": 120000.0,
+      "total_display": "$120,000.00",
+      "count": 1,
+      "flags": []
+    },
+    {
+      "vendor": "Acme Engineering LLC",
+      "total": 74400.0,
+      "total_display": "$74,400.00",
+      "count": 2,
+      "flags": [
+        "clusters-under-threshold"
+      ]
+    },
+    {
+      "vendor": "Law Offices of Smith",
+      "total": 50000.0,
+      "total_display": "$50,000.00",
+      "count": 1,
+      "flags": []
+    },
+    {
+      "vendor": "Global Consulting Group",
+      "total": 49500.0,
+      "total_display": "$49,500.00",
+      "count": 2,
+      "flags": [
+        "clusters-under-threshold"
+      ]
+    },
+    {
+      "vendor": "Office Depot",
+      "total": 1397.39,
+      "total_display": "$1,397.39",
+      "count": 2,
+      "flags": []
+    },
+    {
+      "vendor": "Downtown Diner",
+      "total": 318.44,
+      "total_display": "$318.44",
+      "count": 1,
+      "flags": []
+    }
+  ],
   "flagged": [
     {
       "date": "2026-06-02",
@@ -25,10 +91,32 @@
       "source_url": "https://www.miamiok.gov/DocumentCenter"
     },
     {
+      "date": "2025-05-05",
+      "payee": "Riverfront Development",
+      "amount": 110000.0,
+      "amount_display": "$110,000.00",
+      "flags": [
+        "large",
+        "round-number"
+      ],
+      "source_url": "https://www.miamiok.gov/DocumentCenter"
+    },
+    {
       "date": "2026-05-10",
       "payee": "Oklahoma Asphalt Co",
       "amount": 85000.0,
       "amount_display": "$85,000.00",
+      "flags": [
+        "large",
+        "round-number"
+      ],
+      "source_url": "https://www.miamiok.gov/DocumentCenter"
+    },
+    {
+      "date": "2025-07-03",
+      "payee": "Oklahoma Asphalt Co",
+      "amount": 72000.0,
+      "amount_display": "$72,000.00",
       "flags": [
         "large",
         "round-number"
@@ -61,6 +149,16 @@
       "source_url": "https://www.miamiok.gov/DocumentCenter"
     },
     {
+      "date": "2025-08-12",
+      "payee": "Acme Engineering LLC",
+      "amount": 24900.0,
+      "amount_display": "$24,900.00",
+      "flags": [
+        "just-under-25000"
+      ],
+      "source_url": "https://www.miamiok.gov/DocumentCenter"
+    },
+    {
       "date": "2026-05-15",
       "payee": "Global Consulting Group",
       "amount": 24800.0,
@@ -69,6 +167,17 @@
         "just-under-25000",
         "keyword:consult",
         "keyword:no-bid"
+      ],
+      "source_url": "https://www.miamiok.gov/DocumentCenter"
+    },
+    {
+      "date": "2025-06-19",
+      "payee": "Global Consulting Group",
+      "amount": 24700.0,
+      "amount_display": "$24,700.00",
+      "flags": [
+        "just-under-25000",
+        "keyword:consult"
       ],
       "source_url": "https://www.miamiok.gov/DocumentCenter"
     },

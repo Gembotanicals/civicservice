@@ -23,10 +23,13 @@
     </div>
 
     <div class="scorecard">
-      <div class="score"><span class="score-num">—</span><span class="score-label">Votes recorded</span></div>
-      <div class="score"><span class="score-num">—</span><span class="score-label">Meetings attended</span></div>
-      <div class="score"><span class="score-num">—</span><span class="score-label">Records requests answered</span></div>
+      <div class="score"><span class="score-num">{{ o.votes_recorded }}</span><span class="score-label">Votes recorded</span></div>
+      <div class="score"><span class="score-num">{{ o.attendance }}</span><span class="score-label">Attendance</span></div>
+      <div class="score"><span class="score-num">{{ o.total_raised_display }}</span><span class="score-label">Campaign $ raised</span></div>
     </div>
+    {% if o.top_donors %}
+    <p class="official-notes">Top donors: {% for d in o.top_donors[:3] %}{{ d.donor }} ({{ d.amount_display }}){% if not loop.last %}, {% endif %}{% endfor %}. <a href="finance.html">Full campaign finance →</a></p>
+    {% endif %}
 
     {% if o.notes %}<p class="official-notes">{{ o.notes }}</p>{% endif %}
 

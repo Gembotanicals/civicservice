@@ -125,6 +125,39 @@ h2{letter-spacing:-.01em}
 .disclaimer p{color:var(--muted);margin:6px 0 0}
 .footer-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
 
+/* Footer nav */
+.footer-nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.footer-nav a{color:var(--muted);text-decoration:none;font-size:13px}
+.footer-nav a:hover{color:var(--ink)}
+
+/* Timeline (alerts) */
+.timeline{list-style:none;padding:0;margin:0}
+.timeline-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.t-type{flex:0 0 auto;height:fit-content;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.t-type.t-meeting{border-color:var(--brand);color:var(--brand-ink)}
+.t-type.t-agenda_packet{border-color:var(--good);color:#a7f3d0}
+.t-type.t-budget_flag{border-color:var(--flag);color:#fed7aa}
+.t-body strong{display:block}
+.t-body p{color:var(--muted);margin:4px 0}
+.t-meta{color:var(--muted);font-size:12px}
+
+/* Status badges (tracker) */
+.status{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);text-transform:capitalize}
+.status-open{color:#fde68a;border-color:#a16207}
+.status-fulfilled{color:#a7f3d0;border-color:var(--good)}
+.status-partially_fulfilled{color:#bfdbfe;border-color:var(--brand)}
+.status-denied{color:#fecaca;border-color:var(--danger)}
+.status-appealed{color:#ddd6fe;border-color:#7c3aed}
+
+/* Search */
+.search-hit{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin:10px 0}
+.snippet{color:var(--muted);margin:6px 0 0}
+.snippet mark,mark{background:#fde68a;color:#111;border-radius:2px;padding:0 2px}
+
+/* Corrections log */
+.corrections-log{padding-left:18px}
+.corrections-log li{margin:6px 0}
+
 @media(max-width:760px){
   .nav-toggle{display:block}
   .site-nav{display:none;width:100%;flex-direction:column}
